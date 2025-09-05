@@ -743,6 +743,11 @@ struct bpf_object {
 	char *token_path;
 	int token_fd;
 
+	/*
+	 * Pass remote handle for storing coverage information
+	 */
+	__u64 kcov_remote_handle;
+
 	char path[];
 };
 

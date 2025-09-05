@@ -1045,6 +1045,9 @@ void bpf_gen__prog_load(struct bpf_gen *gen,
 		 core_relos, gen->core_relo_cnt,
 		 sizeof(struct bpf_core_relo));
 
+	if (load_attr->kcov_remote_handle)
+		attr.kcov_remote_handle = tgt_endian(load_attr->kcov_remote_handle);
+
 	/* convert all info blobs to target endianness */
 	if (gen->swapped_endian)
 		info_blob_bswap(gen, func_info, line_info, core_relos, load_attr);
