@@ -1605,6 +1605,7 @@ union bpf_attr {
 		 * continuous.
 		 */
 		__u32		fd_array_cnt;
+		__u64		kcov_remote_handle;
 	};
 
 	struct { /* anonymous struct used by BPF_OBJ_* commands */

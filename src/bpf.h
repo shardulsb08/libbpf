@@ -110,6 +110,9 @@ struct bpf_prog_load_opts {
 
 	/* if set, provides the length of fd_array */
 	__u32 fd_array_cnt;
+
+	/* Get user process kcov handle for bpf coverage support*/
+	__u64 kcov_remote_handle;
 	size_t :0;
 };
 #define bpf_prog_load_opts__last_field fd_array_cnt
